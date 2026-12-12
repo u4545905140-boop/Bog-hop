@@ -1,0 +1,18 @@
+name: Build IPA
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and build
+        run: |
+          unzip -o bog-hop-ios.zip -d app
+          cd app
+          python3 build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BogHop-ipa
+          path: app/BogHop.ipa
